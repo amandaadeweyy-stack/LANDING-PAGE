@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wave Divider Preview</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: sans-serif; background: #111; }
+
+  /* ── Top dark section ── */
+  .section-above {
+    background: #111;
+    padding: 60px 40px;
+    text-align: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    border-bottom: none;
+  }
+  .section-above .btn {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 14px 32px;
+    background: #FFB900;
+    color: #0B0B0B;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border-radius: 4px;
+  }
+
+  /* ── Wave divider wrapper ── */
+  .wave-divider {
+    position: relative;
+    height: 0;
+    overflow: visible;
+    z-index: 10;
+    /* Push it up so it overlaps the dark section above */
+    margin-top: -2px;
+  }
+  .wave-divider svg {
+    display: block;
+    width: 100%;
+  }
+
+  /* ── Bottom dark section ── */
+  .section-below {
+    background: #0B0B0B;
+    padding: 80px 40px 60px;
+    color: #fff;
+  }
+  .section-below .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    color: #FFB900;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .section-below h2 {
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    max-width: 700px;
+  }
+  .section-below p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    max-width: 520px;
+  }
+
+  /* ─────────────────────────────────────────
+     OPTION CARDS
+  ───────────────────────────────────────── */
+  .options-header {
+    background: #1a1a1a;
+    padding: 24px 40px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .options-header span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+  }
+  .opt-btn {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    cursor: pointer;
+    border: none;
+    text-transform: uppercase;
+  }
+  .opt-btn.active { background: #FFB900; color: #0B0B0B; }
+  .opt-btn:not(.active) { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); }
+
+  .preview-block { display: none; }
+  .preview-block.visible { display: block; }
+</style>
+</head>
+<body>
+
+<div class="options-header">
+  <span>Wave style:</span>
+  <button class="opt-btn active" onclick="show('opt1', this)">Option 1 — Gentle curve</button>
+  <button class="opt-btn" onclick="show('opt2', this)">Option 2 — S-wave</button>
+  <button class="opt-btn" onclick="show('opt3', this)">Option 3 — Sharp peak</button>
+</div>
+
+<!-- ══════════════════════════════════════
+     OPTION 1 — Gentle single curve
+════════════════════════════════════════ -->
+<div id="opt1" class="preview-block visible">
+  <div class="section-above">
+    <p>— section above ends here —</p>
+    <div class="btn">Request a Walkthrough</div>
+  </div>
+
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,0 C360,80 1080,80 1440,0 L1440,80 L0,80 Z" fill="#0B0B0B"/>
+      <path d="M0,0 C360,80 1080,80 1440,0" fill="none" stroke="white" stroke-width="3" opacity="0.15"/>
+    </svg>
+  </div>
+
+  <div class="section-below">
+    <p class="eyebrow">Why Consistent Cleaning Matters</p>
+    <h2>The Condition of Your Space<br>Quietly Shapes How People<br>Experience Your Environment.</h2>
+    <p>A clean, well maintained environment supports stronger first impressions, smoother day-to-day operations, and a more professional experience for staff, tenants, and visitors.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     OPTION 2 — S-wave (double curve)
+════════════════════════════════════════ -->
+<div id="opt2" class="preview-block">
+  <div class="section-above">
+    <p>— section above ends here —</p>
+    <div class="btn">Request a Walkthrough</div>
+  </div>
+
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,20 C180,80 360,0 540,40 C720,80 900,0 1080,30 C1260,60 1380,10 1440,20 L1440,100 L0,100 Z" fill="#0B0B0B"/>
+      <path d="M0,20 C180,80 360,0 540,40 C720,80 900,0 1080,30 C1260,60 1380,10 1440,20" fill="none" stroke="white" stroke-width="2.5" opacity="0.12"/>
+    </svg>
+  </div>
+
+  <div class="section-below">
+    <p class="eyebrow">Why Consistent Cleaning Matters</p>
+    <h2>The Condition of Your Space<br>Quietly Shapes How People<br>Experience Your Environment.</h2>
+    <p>A clean, well maintained environment supports stronger first impressions, smoother day-to-day operations, and a more professional experience for staff, tenants, and visitors.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     OPTION 3 — Asymmetric sharp organic
+════════════════════════════════════════ -->
+<div id="opt3" class="preview-block">
+  <div class="section-above">
+    <p>— section above ends here —</p>
+    <div class="btn">Request a Walkthrough</div>
+  </div>
+
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,0 C200,10 400,90 700,60 C900,40 1100,90 1440,30 L1440,90 L0,90 Z" fill="#0B0B0B"/>
+      <path d="M0,0 C200,10 400,90 700,60 C900,40 1100,90 1440,30" fill="none" stroke="white" stroke-width="2.5" opacity="0.12"/>
+    </svg>
+  </div>
+
+  <div class="section-below">
+    <p class="eyebrow">Why Consistent Cleaning Matters</p>
+    <h2>The Condition of Your Space<br>Quietly Shapes How People<br>Experience Your Environment.</h2>
+    <p>A clean, well maintained environment supports stronger first impressions, smoother day-to-day operations, and a more professional experience for staff, tenants, and visitors.</p>
+  </div>
+</div>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.preview-block').forEach(b => b.classList.remove('visible'));
+    document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('visible');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
