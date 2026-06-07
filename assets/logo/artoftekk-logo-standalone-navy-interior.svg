@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Art of Tekk — Standalone Logo SVG
+  Version: v1 PROVISIONAL — Pending Client Vector File Approval
+  Interior: #0D1B3E (Logo Interior Navy — standalone/print context)
+  Background: Transparent
+  Usage: Print, brand docs, social media, presentations, any non-website context
+  Source of truth: LOGO_COLOR_REFERENCE.md §4 Version 2
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 400 430"
+     width="400" height="430"
+     role="img" aria-label="Art of Tekk">
+
+  <defs>
+    <linearGradient id="gold-grad-s" gradientUnits="userSpaceOnUse"
+                    x1="200" y1="15" x2="200" y2="305">
+      <stop offset="0%" stop-color="#E0BC5A"/>
+      <stop offset="100%" stop-color="#C9A84C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ═══ A INTERIOR FILL — Logo Interior Navy #0D1B3E ═══ -->
+  <!-- Drawn first (z-order: behind frame, above nothing) -->
+  <polygon class="a-interior-fill"
+           points="200,39 47,305 353,305"
+           fill="#0D1B3E"/>
+
+  <!-- il-logo-frame -->
+  <polygon class="il-logo-frame"
+           points="200,15 35,305 365,305"
+           fill="none"
+           stroke="url(#gold-grad-s)"
+           stroke-width="24"
+           stroke-linejoin="miter"
+           stroke-miterlimit="8"/>
+
+  <!-- il-crossbar -->
+  <line class="il-crossbar"
+        x1="109" y1="178" x2="291" y2="178"
+        fill="none"
+        stroke="url(#gold-grad-s)"
+        stroke-width="22"
+        stroke-linecap="square"/>
+
+  <!-- il-circuit-left -->
+  <path class="il-circuit-left"
+        d="M 200,52 L 182,88 L 152,120 L 122,158 L 122,178
+           M 122,178 L 95,224 L 83,262"
+        fill="none"
+        stroke="#C9A84C"
+        stroke-width="4.5"
+        stroke-linejoin="round"
+        stroke-linecap="round"/>
+
+  <!-- il-circuit-right -->
+  <path class="il-circuit-right"
+        d="M 200,52 L 218,88 L 248,120 L 278,158 L 278,178
+           M 278,178 L 305,224 L 317,262"
+        fill="none"
+        stroke="#C9A84C"
+        stroke-width="4.5"
+        stroke-linejoin="round"
+        stroke-linecap="round"/>
+
+  <!-- il-circuit-center -->
+  <line class="il-circuit-center"
+        x1="122" y1="178" x2="278" y2="178"
+        fill="none"
+        stroke="#C9A84C"
+        stroke-width="4.5"
+        stroke-linecap="round"/>
+
+  <!-- Nodes -->
+  <circle class="il-node-top"        cx="200" cy="52"  r="7" fill="#C9A84C"/>
+  <circle class="il-node-mid-left"   cx="122" cy="178" r="7" fill="#C9A84C"/>
+  <circle class="il-node-mid-right"  cx="278" cy="178" r="7" fill="#C9A84C"/>
+  <circle class="il-node-base-left"  cx="83"  cy="262" r="7" fill="#C9A84C"/>
+  <circle class="il-node-base-right" cx="317" cy="262" r="7" fill="#C9A84C"/>
+
+  <!-- il-wordmark -->
+  <g class="il-wordmark">
+    <polygon points="148,406 155,393 162,406" fill="#C9A84C"/>
+    <text x="170" y="406"
+          font-family="'Inter', 'Rajdhani', 'Helvetica Neue', Arial, sans-serif"
+          font-size="29"
+          font-weight="700"
+          letter-spacing="6"
+          fill="#F8FAFC"
+          dominant-baseline="middle"
+          text-anchor="start">ART OF TEKK</text>
+  </g>
+
+</svg>
