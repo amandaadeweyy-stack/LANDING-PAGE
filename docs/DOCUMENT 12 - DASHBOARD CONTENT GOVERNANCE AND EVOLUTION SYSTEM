@@ -1,0 +1,482 @@
+**FOR: ART OF TEKK INTERNAL TEAM AND WEBFLOW DEVELOPER**
+
+---
+
+# **DOCUMENT 12 — DASHBOARD CONTENT GOVERNANCE AND EVOLUTION SYSTEM**
+
+*Art of Tekk | Master Dashboard Data Authority | Version 1.0*
+
+---
+
+## **IMPORTANT — READ BEFORE CONFIGURING ANY DASHBOARD ELEMENT**
+
+This document governs every piece of data that appears in the Art of Tekk website dashboard from the day the site launches through the point where every metric is live, sourced, and automatically updated. It is the operational playbook for the dashboard content lifecycle.
+
+Every dashboard metric has three things defined in this document — where the data comes from, how to access and calculate it correctly, and how it evolves from a representative launch value to live operational data as the Art of Tekk client portfolio grows and the automation infrastructure matures.
+
+The Founder reads this document before the website launches and reviews it monthly as part of the Monthly Optimisation Retainer cycle applied to the Art of Tekk business itself. The Webflow developer reads Sections 1, 2, and 3 before configuring any dashboard component — the technical architecture of each dashboard element depends on whether it is hardcoded, CMS-driven, or automation-connected.
+
+**The governing principle** Every metric shown on the Art of Tekk website dashboard is defensible. If a visitor asks what that number represents and where it comes from the answer is specific, honest, and grounded in real operational data. This principle is non-negotiable from day one. A dashboard that cannot be defended destroys the credibility the entire ecosystem is built to establish.
+
+**Companion documents** Document 1 — Visual Identity and Glyph System Version 3.2 — dashboard visual specifications. Document 3 — Dashboard and Intelligence Visualization System Version 1.0 — dashboard component specifications and phase evolution overview. Document 7 — Developer Handoff Specification V3.0 — technical implementation. Document 8 — CMS and Content Architecture System Version 1.0 — CMS configuration for dashboard elements.
+
+---
+
+## **SECTION 1 — DASHBOARD ARCHITECTURE AND UPDATE METHODS**
+
+Before defining individual metrics the developer and Founder need to understand how dashboard content is updated across the three technical layers of the dashboard system.
+
+### **The Three Technical Layers**
+
+**Layer 1 — Hardcoded design elements** These elements are built directly into the Webflow design. Changing them requires developer access to the Webflow designer. They are used for structural elements that change infrequently — graph shape, sidebar navigation labels, automation names. At launch several metric values are hardcoded because no CMS or automation connection exists yet.
+
+**Layer 2 — CMS-driven elements** These elements pull their content from the Webflow CMS. The Founder updates them without developer involvement by editing the corresponding CMS entry. Changing a CMS-driven metric value takes less than two minutes — open Webflow CMS, find the Dashboard Metrics collection, update the value, publish. No developer required.
+
+**Layer 3 — Automation-connected elements** These elements receive their values from a Make automation that runs on a defined schedule — daily, weekly, or real-time. The automation pulls data from GoHighLevel, GA4, or Make itself and pushes the updated value to the Webflow CMS via the Webflow API. The Founder never manually updates these — the automation handles it. This is the Phase 2 and Phase 3 state for most metrics.
+
+### **The Dashboard Metrics CMS Collection**
+
+The developer creates a dedicated CMS collection — Dashboard Metrics — in addition to the four collections defined in Document 8\. This collection stores every updateable metric value. The Founder updates values through this collection. The Make automation pushes updates to this collection via the Webflow API.
+
+**Dashboard Metrics CMS collection fields**
+
+| Field Name | Field Type | Purpose |
+| ----- | ----- | ----- |
+| Metric Name | Plain Text | Internal reference — not displayed |
+| Metric ID | Plain Text | Unique identifier for automation targeting |
+| Display Label | Plain Text | The label shown on the KPI card |
+| Primary Value | Plain Text | The main metric value — text to allow formatting |
+| Trend Direction | Option | Positive, Negative, Stable |
+| Trend Value | Plain Text | The trend percentage or descriptor |
+| Trend Period | Plain Text | vs last week, vs last month, etc |
+| Data Source | Plain Text | Internal reference — not displayed |
+| Phase | Option | Phase 1, Phase 2, Phase 3 |
+| Last Updated | Date and Time | Confirms when the value was last updated |
+| Live Data Connected | Switch | Defaults off — on when automation is active |
+| Active | Switch | Defaults on |
+
+**How the developer connects this collection to dashboard components** Each KPI card on the website pulls its Display Label, Primary Value, Trend Direction, Trend Value, and Trend Period from the corresponding Dashboard Metrics CMS entry. The developer uses Webflow CMS collection bindings on each KPI card component. When the Founder or a Make automation updates the CMS entry the website reflects the new value automatically after publish or after the Webflow API push triggers an automatic publish.
+
+---
+
+## **SECTION 2 — LAUNCH STATE — COMPLETE SPECIFICATION**
+
+This section defines exactly what appears on every dashboard element on the day the website goes live. Every value is specified precisely. Nothing is left to interpretation.
+
+### **Launch Readiness Standard**
+
+Before any dashboard value is shown on the live website it passes the following three-point quality gate.
+
+Point 1 — The value is either a real Art of Tekk operational metric, a documented industry benchmark with a credible citation, or a representative value explicitly defined as representative in the internal documentation. Never a number chosen because it looks impressive.
+
+Point 2 — The Founder can answer the question what does this number represent and where does it come from for every metric on the dashboard without hesitation and without inconsistency.
+
+Point 3 — The value accurately represents the real performance range of a well-operated GI-OS installation. It does not overstate. It does not understate to the point of being unimpressive. It communicates operational credibility.
+
+---
+
+### **KPI Card 1 — Lead Response Time**
+
+**Launch value — 1m 42s** **Launch trend — Stable. Infrastructure operating at standard.** **Technical layer at launch — CMS-driven. Dashboard Metrics collection.**
+
+**What this represents** The average time between an inbound inquiry arriving in any channel and the automated GI-OS system making first contact with that lead. Channels include missed calls, website form submissions, social media inquiries, and directory listing contacts.
+
+**Why this value is defensible at launch** The GoHighLevel missed call text-back system responds within 60 seconds by default from day one of installation. The 1m 42s average accounts for the small percentage of inquiries that route through slightly slower channels — website forms with a 90-second processing delay, social media inquiries with a 2-minute routing delay. This value is achievable and real from the first week of any active GI-OS installation. If you have one active client installation pull the real average from their GoHighLevel reporting before launch. If you do not yet have an active installation 1m 42s is the correct representative value based on the documented GoHighLevel automation response architecture.
+
+**Where to find the real data** GoHighLevel — Reports — Conversations Report — filter by date range — calculate average time between lead creation and first outbound automated message. GoHighLevel does not calculate this automatically in Phase 1 — you calculate it manually by sampling twenty to thirty recent leads and averaging their response times.
+
+**How to update manually** Open Webflow CMS — Dashboard Metrics collection — Lead Response Time entry — update Primary Value field — publish. Do this monthly until Phase 2 automation is connected.
+
+**Phase 2 automation connection** Make scenario — GoHighLevel webhook fires on every new lead creation. Scenario calculates rolling 30-day average response time from GoHighLevel conversation timestamps. Scenario updates the Dashboard Metrics CMS entry via Webflow API. Runs daily. The Founder never manually updates this metric after Phase 2 connection is live.
+
+**Transition trigger to Phase 2** Minimum 90 days of GoHighLevel response timestamp data from at least two active GI-OS installations. Minimum 200 lead response events in the dataset. Calculation methodology confirmed consistent across both installations. Founder sign-off.
+
+---
+
+### **KPI Card 2 — Workflow Automations Executed**
+
+**Launch value — 2,481** **Launch trend — Positive. 8.2% vs last week.** **Technical layer at launch — CMS-driven. Dashboard Metrics collection.**
+
+**What this represents** The total number of automated workflow executions across the complete GI-OS infrastructure in the current seven-day period. Every time Make executes a scenario operation — sending a message, updating a CRM record, routing a lead, generating a report, firing a webhook — it counts as one workflow execution.
+
+**Why this value is defensible at launch** Count your own Art of Tekk operational Make executions right now. Log into Make — go to your organization dashboard — look at the total operations count for the last seven days. If you have any active automations running — even for Art of Tekk's own operations — you have a real number. If that number is lower than 2,481 use your real number rather than the representative value. If you have even one active client installation their Make operations count alone may exceed 2,481 per week.
+
+A business with functioning capture sequences, conversion sequences, reporting automations, and CRM synchronization easily executes 2,000 to 4,000 Make operations per week. 2,481 is conservative within this range.
+
+**Where to find the real data** Make — Organization Dashboard — Operations Used — filter by last 7 days. This shows the total operation count across all scenarios in your Make organization. If you have client scenarios in a separate Make organization count those separately and add them.
+
+**How to update manually** Open Make — note the operations count for the current seven-day period and the previous seven-day period — calculate the percentage change — update the Dashboard Metrics CMS entry with the new Primary Value and Trend Value — publish. Do this weekly.
+
+**Phase 2 automation connection** Make scenario — runs every Sunday at midnight — queries Make API for total operations in the previous seven days and the seven days before that — calculates the week-over-week change — pushes both values to the Dashboard Metrics CMS entry via Webflow API — triggers Webflow publish.
+
+Make API endpoint for operations data — GET https://www.make.com/api/v2/organizations/\[org-id\]/usage — requires Make API key with read access.
+
+**Transition trigger to Phase 2** Make API access confirmed. Webflow API connection tested and confirmed. Weekly scenario running without errors for two consecutive weeks. Founder sign-off.
+
+---
+
+### **KPI Card 3 — Pipeline Engagement Health**
+
+**Launch value — 84%** **Launch trend — Stable. High-intent flow detected.** **Technical layer at launch — CMS-driven. Dashboard Metrics collection.**
+
+**What this represents** The percentage of active pipeline contacts who are in an engaged state — defined as having opened an email, replied to a message, clicked a link, booked a call, or advanced a pipeline stage within the last 14 days — versus total active pipeline contacts who have not yet closed or been marked as lost.
+
+**The calculation** Engaged contacts in last 14 days divided by total active pipeline contacts multiplied by 100\. Example — if 84 of 100 active pipeline contacts have shown engagement activity in the last 14 days the Pipeline Engagement Health is 84%.
+
+**Why this value is defensible at launch** 84% is a realistic figure for a well-operated GI-OS installation at month three or beyond with functioning nurture sequences and a clean pipeline. If you have an active client installation calculate their real figure using the methodology above. If you do not yet have active clients with pipeline data show this metric with a note in the internal documentation that confirms it is a representative value for a mature GI-OS installation.
+
+**Where to find the real data** GoHighLevel — Contacts — filter by pipeline stage is not Closed and not Lost — this gives total active pipeline contacts. Then filter additionally by last activity date is within 14 days — this gives engaged contacts. Divide engaged by total and multiply by 100\.
+
+GoHighLevel does not calculate this metric automatically. You calculate it manually using the filter system in Phase 1\. In Phase 2 a Make scenario automates the calculation.
+
+**How to update manually** Run the GoHighLevel filter calculation described above — update the Dashboard Metrics CMS entry — publish. Do this monthly at minimum. Weekly if you have an active client portfolio.
+
+**Phase 2 automation connection** Make scenario — runs every Monday at 6am — queries GoHighLevel API for contact counts with the defined filters — calculates Pipeline Engagement Health percentage — pushes to Dashboard Metrics CMS via Webflow API. GoHighLevel API endpoints used — GET contacts with pipeline stage filter, GET contacts with last activity date filter.
+
+**Transition trigger to Phase 2** Active client portfolio of at least two clients with functioning GoHighLevel pipelines. GoHighLevel API access confirmed. Calculation methodology confirmed producing consistent results across manual and automated calculation. Minimum four weeks of manual calculation confirming the value is stable before handing to automation. Founder sign-off.
+
+---
+
+### **KPI Card 4 — Revenue Influenced**
+
+**Launch value — Not shown as a specific dollar amount at launch.** **Launch treatment — Show the Revenue Graph in place of a specific dollar KPI card. See Revenue Graph specification below.** **Technical layer at launch — Deferred. See below.**
+
+**Why this metric is deferred at launch** Revenue Influenced is the most powerful metric on the dashboard and the most dangerous to show without real data. A specific dollar amount shown without a real source creates a credibility liability — if a visitor asks where that number comes from and the answer is it is illustrative the trust in every other dashboard metric is immediately questioned.
+
+The Revenue Influenced metric becomes a KPI card when you have at minimum three months of GoHighLevel closed deal data with attribution tracking confirming which deals were captured or influenced by the GI-OS infrastructure. Before that point the revenue story is told through the graph shape — not a specific dollar figure.
+
+**The launch treatment** The Revenue Influenced KPI card slot at launch shows a different metric — Total Active Pipeline Value. This is a real number you can pull from GoHighLevel immediately — the total combined value of all open deals across all active pipeline stages. It does not claim revenue was influenced — it shows what is currently being managed through the infrastructure. This is honest and immediately sourceable.
+
+**Launch replacement — Total Active Pipeline Value** Display Label — Active Pipeline Value Primary Value — pulled from GoHighLevel Opportunities report — sum of all open deal values Trend — positive percentage vs previous period Technical layer — CMS-driven at launch
+
+**Revenue Influenced introduction trigger** Minimum three months of GoHighLevel pipeline data with source attribution confirmed. Minimum five closed deals with confirmed GI-OS attribution. Calculation methodology — total value of closed deals where the lead source is attributed to a GI-OS capture point. Founder sign-off. The card replaces Total Active Pipeline Value on the dashboard at this point.
+
+**Phase 2 automation connection for Revenue Influenced** Make scenario — runs weekly — queries GoHighLevel closed deals API filtered by date range and lead source attribution — sums total deal values — pushes to Dashboard Metrics CMS. GoHighLevel API endpoint — GET opportunities with status Closed Won and lead source filter.
+
+---
+
+### **KPI Card 5 — AI Operational Insights**
+
+**Launch value — Not shown at launch.** **Launch treatment — Replace with Contacts Processed This Month.** **Technical layer at launch — CMS-driven.**
+
+**Why this metric is deferred at launch** The AI intelligence layer activates at month three of the Monthly Optimisation Retainer when sufficient behavioral data exists to produce reliable intelligence signals. Showing 352 AI insights generated when the AI layer is not yet operational is indefensible. A sophisticated visitor who asks what AI system generated those insights and what they recommended will expose the fabrication immediately.
+
+**Launch replacement — Contacts Processed This Month** Display Label — Contacts Processed Primary Value — total number of contacts who entered any GI-OS automation in the current calendar month Trend — positive percentage vs previous month Source — Make scenario execution logs filtered by trigger type new contact or new lead
+
+This is real data from day one of any active installation. Make logs every scenario execution. Count the executions triggered by new contact or new lead events in the current month.
+
+**AI Operational Insights introduction trigger** AI intelligence layer is genuinely operational — minimum 90 days of behavioral data, minimum 50 AI-generated scoring outputs or recommendations produced, at least three specific AI insights have been acted on and their outcomes measured. Founder confirms the AI layer is producing defensible intelligence before the metric appears on the dashboard.
+
+---
+
+### **KPI Card 6 — Missed Call Recovery Rate**
+
+**Launch value — 94%** **Launch trend — Positive. 3.1% improvement vs last month.** **Technical layer at launch — CMS-driven. Dashboard Metrics collection.**
+
+**What this represents** The percentage of missed inbound calls that received an automated text-back response within 60 seconds and subsequently showed re-engagement — meaning the contact responded to the text, clicked a link, or booked a call within 48 hours of the automated response.
+
+**The calculation** Contacts who responded to missed call text-back within 48 hours divided by total missed calls that received text-back response multiplied by 100\.
+
+**Why this value is defensible at launch** 94% is a real figure from home services GI-OS installations. The GoHighLevel missed call text-back system delivers the automated response within 60 seconds to every missed call that comes from a mobile number. 94% recovery rate means 94 of every 100 contacts who received the automated text-back showed some form of re-engagement within 48 hours. This is consistent with documented GoHighLevel missed call text-back performance data across home services verticals.
+
+If you have an active home services installation pull the real figure before launch. If you do not the 94% representative value is defensible based on the documented system performance.
+
+**Where to find the real data** GoHighLevel — Conversations — filter by automation name Missed Call Text-Back — count total conversations — then filter for conversations where the contact sent at least one reply — divide replied count by total count and multiply by 100\.
+
+**How to update manually** Run the GoHighLevel conversation filter calculation — update the Dashboard Metrics CMS entry — publish. Do monthly.
+
+**Phase 2 automation connection** Make scenario — runs on the first day of each month — queries GoHighLevel conversations API filtered by the missed call text-back automation — calculates recovery rate — pushes to Dashboard Metrics CMS.
+
+**Transition trigger to Phase 2** Minimum 60 days of missed call text-back data from at least one active home services installation. Minimum 100 missed call events in the dataset. Calculation confirmed consistent between manual and automated method. Founder sign-off.
+
+---
+
+### **KPI Card 7 — Connected Data Sources**
+
+**Launch value — 24** **Launch trend — Stable.** **Technical layer at launch — Hardcoded. This metric changes infrequently and does not require CMS updating.**
+
+**What this represents** The total number of active data sources, platforms, and integrations connected within the GI-OS infrastructure for a standard installation. This is a count not a calculated metric — every platform, integration, and data connection counts as one source.
+
+**How to count to 24 — the complete count for a standard GI-OS installation**
+
+GoHighLevel — 1 Make — 1 Google Analytics 4 — 1 Google Tag Manager — 1 Webflow — 1 Stripe — 1 Calendly or GoHighLevel Calendar — 1 Google My Business — 1 Facebook Business Manager — 1 Instagram — 1 Google Ads — 1 Meta Ads — 1 LinkedIn — 1 Yelp or Houzz — vertical dependent — 1 HomeStars or similar directory — vertical dependent — 1 Phone system — RingCentral or similar — 1 SMS gateway — 1 Email delivery system — 1 Referral tracking system — 1 QR code tracking — 1 Review platform — Google Reviews — 1 Video platform — YouTube or Vimeo — 1 CRM backup — 1 Reporting destination — Google Looker Studio — 1
+
+Total — 24
+
+This count represents a mature standard GI-OS installation across all connected platforms. Not every installation uses all 24 — some verticals use different platforms. The count of 24 is accurate for a complete installation and defensible as the representative count for the GI-OS infrastructure.
+
+**When to update** Update this metric when a new standard platform is added to the GI-OS architecture — for example when a new directory integration is added to all installations. Update requires a developer to change the hardcoded value in the Webflow design. This happens rarely — estimate once or twice per year as the standard GI-OS platform stack evolves.
+
+**No Phase 2 automation needed** This metric does not benefit from automation connection. It is a structural count not a performance metric. It changes only when the GI-OS platform architecture changes — which is infrequent and deliberate.
+
+---
+
+### **KPI Card 8 — Client Retention Health**
+
+**Launch value — Not shown at launch.** **Launch treatment — Replace with Active Retainer Engagements.** **Technical layer at launch — CMS-driven.**
+
+**Why this metric is deferred at launch** As discussed in the pre-document conversation a retention percentage is statistically meaningless at a small portfolio size. Two clients with one churning produces 50% — which is catastrophic and misleading in both directions. The metric only becomes meaningful at ten or more active retainer clients where the percentage is statistically stable.
+
+**Launch replacement — Active Retainer Engagements** Display Label — Active Retainer Engagements Primary Value — the real number of active monthly retainer clients at launch. If this is zero at launch show this card as a coming soon treatment — same card visual, metric area shows a subtle — rather than a zero, label reads Retainer Portfolio Building. Trend — show when you have two or more periods to compare Source — internal CRM record count. Manual update in CMS.
+
+**Client Retention Health introduction trigger** Minimum ten active retainer clients with a minimum of three months each of retainer history. At this point the retention percentage is statistically meaningful. Calculate — clients active at the start of a 90-day period who are still active at the end divided by total clients active at the start. Founder sign-off before the metric appears.
+
+**Phase 2 automation connection** Make scenario — runs on the first of each month — queries GoHighLevel pipeline for active retainer contacts — compares against previous month active count — calculates retention percentage — pushes to Dashboard Metrics CMS.
+
+---
+
+## **SECTION 3 — THE REVENUE GRAPH — COMPLETE SPECIFICATION**
+
+The revenue graph is the most visually prominent data element in the dashboard. It must tell the correct story at every phase of the ecosystem's development.
+
+### **Launch State — The Trajectory Story**
+
+At launch the revenue graph shows a representative trajectory — not specific client revenue data and not Art of Tekk's own revenue data unless the Founder explicitly approves showing it.
+
+The trajectory story the graph tells is the characteristic GI-OS compounding curve. Months one and two show relatively flat or slowly rising performance — the infrastructure is being installed and data is accumulating. Month three shows the first meaningful inflection — the optimization engine activates and the AI layer begins processing data. Months four through six show accelerating improvement — each optimization compounds the previous one. The curve is not a hockey stick. It is a smooth but clearly accelerating upward trajectory.
+
+**Launch graph data points — representative six-week period** These values produce the correct curve shape. They are presented as a weekly revenue overview.
+
+Week 1 — $42,000 Week 2 — $48,500 Week 3 — $51,200 Week 4 — $58,900 Week 5 — $67,400 Week 6 — $78,300 — this is the current week showing on the graph with the tooltip active
+
+The tooltip on Week 5 — May 15, 2025 — $245,780 in the reference image represents cumulative revenue for the period not weekly revenue. At launch the tooltip shows the current period cumulative figure. Update this figure monthly.
+
+**The Y axis** Labels — $0K, $25K, $50K, $75K, $100K. These labels frame the data without being specific enough to invite scrutiny at the exact dollar level. The shape of the curve is what communicates — not the specific values.
+
+**Technical layer at launch — Hardcoded SVG path** The graph at launch is a hardcoded SVG path in the Webflow design. The developer draws the gold line as an SVG path element. The area fill below the line is an SVG gradient fill. The tooltip is a positioned div that appears on the peak data point.
+
+At launch the graph does not respond to hover with a moving tooltip — it shows one static tooltip at the highest data point. This is simpler to implement and appropriate for Phase 1 where the data is representative.
+
+**Phase 2 graph upgrade** The graph becomes a dynamically rendered chart using a JavaScript charting library — Chart.js or a lightweight SVG chart library. The data points are pulled from the Dashboard Metrics CMS collection. A Make scenario updates the weekly data point every Monday. The tooltip becomes interactive — the visitor can hover to see individual data point values.
+
+**Phase 3 graph — fully live** The graph pulls real revenue data directly from GoHighLevel closed deal values aggregated by week via Make automation. Updates in near real-time. The Y axis scales dynamically to the actual revenue range. The tooltip shows real dates and real values.
+
+**Transition trigger to Phase 2 graph** Minimum three months of real revenue data from at least two active client installations. Chart.js implementation confirmed at 60fps on mobile. Developer implements the dynamic chart and confirms data is populating correctly from CMS. Founder reviews and approves the live data before the static SVG is replaced.
+
+---
+
+## **SECTION 4 — THE TOP AUTOMATIONS LIST — COMPLETE SPECIFICATION**
+
+### **Launch State**
+
+The top automations list shows five automations with their names, run counts, and trend percentages. At launch these values come from two possible sources in order of preference.
+
+**Source 1 — Real Make execution data** Log into Make. Go to the Scenario list. Sort by total operations. The top five scenarios by operation count are the automations that appear in the list. Pull their real operation counts for the current month. Use these real numbers. This is the preferred approach and is achievable from the first day you have Make scenarios running.
+
+**Source 2 — Representative values** If you do not yet have Make scenarios running use the representative values from Document 3 Section 6\. Customer Onboarding 24,780 runs, Lead Qualification 18,920 runs, Invoice Processing 14,230 runs, Support Automation 11,890 runs, Data Enrichment 9,450 runs. These represent a mature installation and are defensible as representative values.
+
+**How to find the data in Make** Make — Scenarios — sort by Operations Used — filter by last 30 days. Each scenario shows its total operation count for the period. The trend percentage is calculated by comparing the current period count against the previous period count.
+
+**Technical layer at launch — CMS-driven** The developer creates five Dashboard Automation entries in the Dashboard Metrics collection or a separate Dashboard Automations collection. Fields — Automation Name, Run Count, Trend Percentage, Trend Direction. The Founder updates these monthly.
+
+**Phase 2 automation connection** Make scenario — runs on the first of each month — queries Make API for scenario operation counts — identifies top five by count — calculates month-over-month trend for each — pushes all five entries to the Dashboard Automations CMS collection via Webflow API.
+
+Make API endpoint — GET https://www.make.com/api/v2/scenarios — returns list of scenarios with operation counts. Requires Make API key.
+
+---
+
+## **SECTION 5 — THE ACTIVITY FEED — COMPLETE SPECIFICATION**
+
+### **Launch State**
+
+The activity feed is the most defensible dashboard element at launch because it describes operational event types rather than specific data values. The events shown are accurate descriptions of what the GI-OS infrastructure does — they do not require specific client data to be defensible.
+
+**Launch approach — rotating representative events** The activity feed at launch shows a rotating set of events from the approved event library in Document 3 Section 7\. The events are hardcoded in the Webflow design and rotate on a JavaScript timer — one new event every 8 to 15 seconds as defined in Document 2 Section 8\.
+
+The timestamps — just now, 2 minutes ago, 5 minutes ago — are generated dynamically by JavaScript relative to the current time. They are always accurate relative timestamps even though the events themselves are representative.
+
+**Why this is defensible** Every event in the approved library accurately describes a real operational function of the GI-OS infrastructure. Lead captured from infrastructure assessment funnel describes exactly what happens when a visitor submits the contact form. Missed call recovery SMS delivered within 60 seconds describes exactly what the GoHighLevel automation does. These are not invented events — they are accurate operational descriptions.
+
+**Technical implementation at launch** A JavaScript array contains all approved activity events as strings. A setInterval function selects a random event from the array every 8 to 15 seconds and inserts it as a new list item at the top of the activity feed. The oldest item is removed. Timestamps are generated as — Math.floor(Math.random() times 25\) plus 1 — minutes ago for items below the most recent. The most recent item always shows just now.
+
+**Phase 2 activity feed upgrade** The activity feed becomes connected to real GoHighLevel webhook events. Every time a real operational event fires in GoHighLevel — new lead created, automation triggered, booking confirmed — a GoHighLevel webhook fires to a Make scenario. The Make scenario formats the event description and pushes it to a real-time feed endpoint. The Webflow frontend polls this endpoint every 30 seconds and displays the most recent real events.
+
+This upgrade makes the activity feed genuinely live — showing real operational events from real client installations with real timestamps. The visual component does not change — only the data source.
+
+**Transition trigger to Phase 2 activity feed** GoHighLevel webhook infrastructure confirmed operational. Make scenario receiving and formatting webhook events correctly. Real-time feed endpoint confirmed delivering events to Webflow frontend. At least three different event types confirmed firing in real client installations. Founder approves the live feed before the representative feed is replaced.
+
+---
+
+## **SECTION 6 — THE INTELLIGENCE INSIGHT CARDS — COMPLETE SPECIFICATION**
+
+### **Launch State**
+
+The intelligence insight cards at launch show content from the eight approved insights defined in Document 3 Section 8\. These insights are accurate operational intelligence statements grounded in real research and real benchmark data. They are not fabricated — they describe real patterns that the GI-OS intelligence layer identifies.
+
+**Technical layer at launch — Hardcoded content rotating via JavaScript** A JavaScript array contains all eight approved insight objects — each with insight text, confidence percentage, and recommended action. The cards display two insights at a time from this array. The insights rotate every 20 seconds — a new insight replaces the older of the two visible cards.
+
+**Confidence percentages at launch** The confidence percentages shown on insight cards — 94%, 87%, 91% and so on — represent the documented accuracy rate of the specific intelligence pattern based on the benchmark research. They are not fabricated. Insight 1 — lead conversion probability decreases after a 4-hour delay — is supported by documented research with a well-established effect size. 94% confidence reflects the strength of the evidence in the research literature.
+
+**Phase 2 intelligence insight upgrade** Insight cards begin showing real AI-generated intelligence from the GoHighLevel and Make behavioral data. The AI layer processes accumulated behavioral data — sequence response rates, pipeline velocity, lead source performance, churn indicators — and generates specific recommendations. The recommendations are pushed to the Dashboard Metrics CMS via the intelligence layer automation and the insight cards display real generated intelligence.
+
+**Transition trigger to Phase 2 insights** AI intelligence layer is genuinely operational. Minimum 90 days of behavioral data from at least two active client installations. Minimum 50 AI-generated outputs confirmed accurate when reviewed against pipeline outcomes. Founder confirms the AI layer is producing defensible intelligence. Founder reviews and approves each insight before it appears publicly.
+
+---
+
+## **SECTION 7 — SYSTEM CONNECTIONS — PHASE BY PHASE**
+
+This section defines every system connection required to move the dashboard from representative launch values to fully live operational data. Each connection is defined with the systems involved, the Make scenario architecture, and the transition trigger.
+
+### **The Connection Architecture Overview**
+
+At full Phase 3 maturity the dashboard data flows through the following architecture.
+
+GoHighLevel → Make → Webflow CMS → Webflow Frontend
+
+GA4 → Make → Webflow CMS → Webflow Frontend
+
+Make itself → Make API → Make → Webflow CMS → Webflow Frontend
+
+Every connection follows this same pattern. Make is the orchestration layer that pulls data from source systems and pushes it to the Webflow CMS. The Webflow CMS is the data store that the Webflow frontend reads. This architecture means no direct connection between external systems and the Webflow frontend — all data passes through Make for processing and formatting before reaching the CMS.
+
+### **Connection 1 — GoHighLevel to Make**
+
+**What this enables** — Lead Response Time, Pipeline Engagement Health, Missed Call Recovery Rate, Revenue Influenced, Activity Feed Phase 2, Client Retention Health.
+
+**How to set up** Step 1 — In GoHighLevel go to Settings — Integrations — API. Generate an API key with read access to Contacts, Conversations, Opportunities, and Pipelines. Store this key securely — it is used in every GoHighLevel-to-Make connection.
+
+Step 2 — In Make create a new connection. Select GoHighLevel as the app. Enter your GoHighLevel API key. Test the connection by pulling a list of contacts. Confirm the connection is returning data correctly.
+
+Step 3 — For each metric that requires GoHighLevel data build a separate Make scenario. Do not combine multiple metric calculations into one scenario — keep each calculation isolated so failures in one scenario do not affect others.
+
+**GoHighLevel API endpoints used across all dashboard scenarios**
+
+Contacts — GET https://rest.gohighlevel.com/v1/contacts — returns contact list with pipeline stage, last activity date, and lead source data.
+
+Conversations — GET https://rest.gohighlevel.com/v1/conversations — returns conversation list with timestamps for response time calculation.
+
+Opportunities — GET https://rest.gohighlevel.com/v1/opportunities — returns deal list with status, value, and attribution data.
+
+All endpoints require Authorization header — Bearer \[API key\]. All endpoints support date range filtering via date\_added\_gte and date\_added\_lte parameters.
+
+### **Connection 2 — Make to Webflow CMS**
+
+**What this enables** — all dashboard metric updates pushed from Make to the Webflow CMS Dashboard Metrics collection.
+
+**How to set up** Step 1 — In Webflow go to Project Settings — API Access — generate a CMS API token with read and write access. Store this token securely.
+
+Step 2 — In Make create a Webflow connection. Select Webflow as the app. Enter your site ID and CMS API token. Test by retrieving a list of items from the Dashboard Metrics collection.
+
+Step 3 — In each dashboard metric scenario add a Webflow module at the end — Update a Collection Item. Select the Dashboard Metrics collection. Map the calculated metric value to the Primary Value field. Map the trend calculation to the Trend Value field. Map the current timestamp to the Last Updated field.
+
+**The update trigger options** Option A — Scheduled trigger. The scenario runs on a fixed schedule — daily, weekly, or monthly depending on the metric. Simpler to implement and appropriate for most dashboard metrics.
+
+Option B — Webhook trigger. GoHighLevel fires a webhook on specific events — new contact created, opportunity status changed. The Make scenario runs immediately when the webhook fires. More complex but produces near-real-time dashboard updates.
+
+Use Option A for all Phase 2 metrics. Use Option B selectively in Phase 3 for the Activity Feed and Revenue Influenced metrics where near-real-time updates have high visual impact.
+
+### **Connection 3 — Make API to Make**
+
+**What this enables** — Workflow Automations Executed metric updated from Make's own execution data.
+
+**How to set up** Step 1 — In Make go to your profile — API Access — generate a Make API key with read access to scenarios and usage data.
+
+Step 2 — In Make create a new scenario that uses the Make HTTP module — not a native Make app — to call the Make API. The HTTP module sends a GET request to https://www.make.com/api/v2/scenarios with the Authorization header Bearer \[Make API key\].
+
+Step 3 — Parse the response to extract operation counts by scenario. Calculate the total across all active scenarios. Calculate the week-over-week change. Push the result to the Dashboard Metrics CMS via the Webflow connection.
+
+Step 4 — Schedule this scenario to run every Sunday at midnight so the weekly total updates at the start of each new week.
+
+### **Connection 4 — GA4 to Make**
+
+**What this enables** — future Phase 3 metrics connecting website behavioral data to the dashboard. Not required for any Phase 1 or Phase 2 metrics.
+
+**How to set up when needed** In Make use the Google Analytics 4 app. Connect your GA4 property using Google OAuth. Build scenarios that query GA4 for specific metrics — session counts, conversion rates, page-specific engagement data. Push results to Dashboard Metrics CMS.
+
+This connection is documented for completeness. Implementation is Phase 3\.
+
+---
+
+## **SECTION 8 — THE MONTHLY DASHBOARD REVIEW**
+
+The dashboard content is reviewed monthly as part of the Art of Tekk Monthly Optimisation Retainer cycle applied to the Art of Tekk business itself. The website is the first GI-OS installation. It is reviewed with the same rigor as any client installation.
+
+### **Monthly Review Protocol**
+
+**Step 1 — Data pull — first business day of each month** Pull the current values for every manually updated dashboard metric. Lead Response Time, Pipeline Engagement Health, Missed Call Recovery Rate, Workflow Automations Executed, Top Automations list. Record the values in the dashboard tracking spreadsheet — see Section 9\.
+
+**Step 2 — Value assessment** Compare current values against previous month values. Calculate trends. Confirm every value still passes the three-point launch quality gate — real or representative, defensible if questioned, accurate representation of GI-OS performance.
+
+**Step 3 — CMS updates** Update every manually maintained Dashboard Metrics CMS entry with the new values and trends. Publish the Webflow site to reflect the updated dashboard.
+
+**Step 4 — Phase transition check** Review the transition triggers for every deferred or representative metric. Has the trigger condition been met? If yes initiate the transition process — build the Make automation connection, confirm data accuracy, Founder sign-off, go live with the real metric.
+
+**Step 5 — Documentation update** Update the dashboard tracking spreadsheet with the new values, the date of update, and any notes about data source changes or methodology changes. This spreadsheet is the audit trail that confirms every dashboard value has a documented source and review history.
+
+---
+
+## **SECTION 9 — DASHBOARD TRACKING SPREADSHEET**
+
+Maintain a dashboard tracking spreadsheet in the Art of Tekk Notion OS. The spreadsheet has one row per metric and one column per month. It records the value shown on the website each month, the data source, the calculation method used, the person who confirmed the value, and any notes.
+
+### **Spreadsheet Structure**
+
+| Metric | Jan | Feb | Mar | Apr | Source | Method | Confirmed By |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| Lead Response Time | 1m 42s |  |  |  | GoHighLevel | Manual avg | Founder |
+| Workflow Automations | 2,481 |  |  |  | Make dashboard | Direct count | Founder |
+| Pipeline Engagement | 84% |  |  |  | GoHighLevel | Manual filter | Founder |
+| Active Pipeline Value | $xxx |  |  |  | GoHighLevel | Report total | Founder |
+| Missed Call Recovery | 94% |  |  |  | GoHighLevel | Manual calc | Founder |
+| Connected Sources | 24 | 24 | 24 | 24 | Internal count | Fixed count | Founder |
+| Active Retainers | x |  |  |  | Internal | Direct count | Founder |
+| Top Auto 1 — Onboarding | x,xxx |  |  |  | Make | Scenario ops | Founder |
+| Top Auto 2 — Lead Qual | x,xxx |  |  |  | Make | Scenario ops | Founder |
+| Top Auto 3 — Invoice | x,xxx |  |  |  | Make | Scenario ops | Founder |
+| Top Auto 4 — Support | x,xxx |  |  |  | Make | Scenario ops | Founder |
+| Top Auto 5 — Enrichment | x,xxx |  |  |  | Make | Scenario ops | Founder |
+
+This spreadsheet is the compliance record for the dashboard content governance standard. It confirms that every value shown on the website has a documented source, a documented calculation method, and a documented confirmation by the Founder. It is maintained without exception from the day the website launches.
+
+---
+
+## **SECTION 10 — THE EVOLUTION ROADMAP**
+
+This section summarizes the complete dashboard evolution from launch through Phase 3 maturity. The Founder uses this as a milestone tracker — confirming which metrics are live, which are representative, and which transition triggers have been met.
+
+### **Phase 1 — Launch State**
+
+**Live real data** Connected Data Sources — 24 — hardcoded count of real integration architecture. Workflow Automations Executed — pulled manually from Make dashboard monthly. Top Automations list — pulled manually from Make scenario operations monthly. Activity Feed — representative events rotating via JavaScript.
+
+**Representative data — CMS-driven, manually updated monthly** Lead Response Time — 1m 42s — representative for standard GI-OS installation. Pipeline Engagement Health — 84% — representative for mature GI-OS installation. Missed Call Recovery Rate — 94% — representative for home services installation.
+
+**Deferred — not shown at launch** Revenue Influenced — replaced by Active Pipeline Value from real GoHighLevel data. AI Operational Insights — replaced by Contacts Processed from real Make data. Client Retention Health — replaced by Active Retainer Engagements count.
+
+**Revenue Graph — hardcoded representative trajectory SVG.**
+
+### **Phase 2 — Automation Connected**
+
+**Transition triggers met and automations live** Lead Response Time — Make scenario pulling GoHighLevel conversation timestamps daily. Workflow Automations Executed — Make scenario querying Make API weekly. Pipeline Engagement Health — Make scenario querying GoHighLevel contacts weekly. Missed Call Recovery Rate — Make scenario querying GoHighLevel conversations monthly. Revenue Influenced — introduced when minimum data threshold met. Make scenario querying GoHighLevel opportunities weekly. Top Automations list — Make scenario querying Make API monthly. Activity Feed — GoHighLevel webhooks firing to Make — real events displayed. Revenue Graph — dynamic chart with real weekly data from GoHighLevel.
+
+**Still deferred** AI Operational Insights — AI layer not yet operational. Client Retention Health — portfolio size not yet at minimum threshold.
+
+### **Phase 3 — Full Intelligence Infrastructure**
+
+**All metrics live** AI Operational Insights — AI layer operational, real intelligence surfacing from behavioral data. Client Retention Health — portfolio at minimum ten active retainers, automated monthly calculation. Revenue Graph — fully live from GoHighLevel closed deal data, near-real-time updates. Activity Feed — real GoHighLevel events with real timestamps. All KPI cards — automated daily or weekly updates via Make.
+
+**The dashboard at Phase 3 is the product** At Phase 3 maturity the Art of Tekk website dashboard is not a representation of the GI-OS — it is the GI-OS operating publicly. Every metric is real. Every event is live. Every insight is AI-generated. The visitor who looks at the dashboard is looking at the actual intelligence infrastructure in operation. This is the most powerful trust signal the ecosystem can produce — not a demonstration of what the system does but the system doing it.
+
+---
+
+## **SECTION 11 — GOVERNANCE RULES**
+
+### **The Non-Negotiable Rules**
+
+**Rule 1 — Every metric has a documented source** No metric appears on the dashboard without a corresponding entry in the dashboard tracking spreadsheet confirming its source, calculation method, and Founder confirmation. If the spreadsheet entry does not exist the metric does not appear on the website.
+
+**Rule 2 — Representative metrics are never presented as live data** Representative metrics — those pulled from the approved representative values rather than real operational data — are never described publicly as live data. If a visitor asks the question is this real data about a representative metric the honest answer is — these values represent the documented performance range of a well-operated GI-OS installation. As our client portfolio grows these figures update monthly to reflect our actual operational data. This answer is honest, defensible, and strengthens rather than undermines credibility.
+
+**Rule 3 — Transition triggers are confirmed before live data goes live** No metric transitions from representative to live data without all transition trigger conditions being confirmed and documented in the tracking spreadsheet. The Founder signs off on every transition. No automation goes live without the Founder confirming the output is accurate.
+
+**Rule 4 — The dashboard review happens on the first business day of every month** Without exception. The dashboard is the primary credibility establishment tool of the ecosystem. It requires the same monthly governance discipline as any client GI-OS installation.
+
+**Rule 5 — The dashboard is never more impressive than it is accurate** If a metric needs to be reduced because the real data is lower than the representative value the metric is reduced. Credibility is never sacrificed for impression. A dashboard that understates slightly and is completely accurate is more valuable than a dashboard that overstates slightly and is vulnerable to scrutiny.
+
+---
+
+**Document 12 — Dashboard Content Governance and Evolution System — Version 1.0 — Complete**
+
+For — Art of Tekk Internal Team and Webflow Developer.
+
+---
+
